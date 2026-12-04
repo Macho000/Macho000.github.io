@@ -1,4 +1,58 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>モーター制御 on Macho000</title><link>https://macho000.github.io/tags/%E3%83%A2%E3%83%BC%E3%82%BF%E3%83%BC%E5%88%B6%E5%BE%A1/</link><description>Recent content in モーター制御 on Macho000</description><generator>Hugo</generator><language>ja</language><lastBuildDate>Sat, 24 Oct 2026 17:00:00 +0900</lastBuildDate><atom:link href="https://macho000.github.io/tags/%E3%83%A2%E3%83%BC%E3%82%BF%E3%83%BC%E5%88%B6%E5%BE%A1/index.xml" rel="self" type="application/rss+xml"/><item><title>振幅不変Park変換と電力不変Park変換の違い ― PMSMの電流・磁束・トルク定数・電力</title><link>https://macho000.github.io/blogs/20261024_park-transform-normalization/</link><pubDate>Sat, 24 Oct 2026 17:00:00 +0900</pubDate><guid>https://macho000.github.io/blogs/20261024_park-transform-normalization/</guid><description>&lt;p>振幅不変Park変換と電力不変Park変換における電流・電圧・永久磁石磁束鎖交数・トルク定数・電力の違いをまとめます。&lt;/p>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>モーター制御 on Macho000</title><link>https://macho000.github.io/tags/%E3%83%A2%E3%83%BC%E3%82%BF%E3%83%BC%E5%88%B6%E5%BE%A1/</link><description>Recent content in モーター制御 on Macho000</description><generator>Hugo</generator><language>ja</language><lastBuildDate>Fri, 04 Dec 2026 21:00:00 +0900</lastBuildDate><atom:link href="https://macho000.github.io/tags/%E3%83%A2%E3%83%BC%E3%82%BF%E3%83%BC%E5%88%B6%E5%BE%A1/index.xml" rel="self" type="application/rss+xml"/><item><title>モーター制御ソフトウェアの設計 ― コンポーネント構成編</title><link>https://macho000.github.io/blogs/20261204_motor-control-components/</link><pubDate>Fri, 04 Dec 2026 21:00:00 +0900</pubDate><guid>https://macho000.github.io/blogs/20261204_motor-control-components/</guid><description>&lt;p>モーター制御ソフトウェアを設計するときは、制御式だけでなく、&lt;strong>どのコンポーネントが何を受け取り、何を出力するか&lt;/strong>を明確にすることが重要です。&lt;/p>
+&lt;p>本シリーズでは、PMSM（永久磁石同期モーター）のベクトル制御（FOC：Field-Oriented Control）を題材に、制御ソフトウェアを独立して設計・評価できる構成を考えます。第1回は、システム全体のコンポーネント構成と、マイコン内部のソフトウェア・ハードウェアの責務分担を分けて整理します。&lt;/p>
+&lt;h2 id="1-モーター制御システムの概要">1. モーター制御システムの概要&lt;/h2>
+&lt;p>モーター制御システムでは、上位ECUから受信した速度指令値に基づき、モーターが目標速度で回転するように制御します。&lt;/p>
+&lt;p>速度指令値から直接PWM信号を生成するのではなく、速度制御、トルク制御、電流制御、スイッチング指令制御という複数のコンポーネントを経由します。制御対象となる量を段階的に変換することで、各コンポーネントの責務を分離します。&lt;/p>
+&lt;p>本記事では、位置センサを使用する三相PMSMと、三相2レベルインバータを想定します。速度は機械角速度 $\omega_m$、制御に用いる角度は電気角 $\theta_e$ とし、指令値には上付きの $*$ を付けます。&lt;/p>
+&lt;h2 id="2-制御ソフトウェアのコンポーネント構成">2. 制御ソフトウェアのコンポーネント構成&lt;/h2>
+&lt;p>&lt;img src="control-components.svg" alt="上位ECUの速度指令が速度制御、トルク制御、電流制御、スイッチング指令制御を経由し、PWMタイマ、ゲートドライバ、インバータ、PMSMへ伝わる構成">&lt;/p>
+&lt;p>&lt;em>図1. モーター制御コンポーネント構成図（センサ・信号処理は簡略化）&lt;/em>&lt;/p>
+&lt;table>
+ &lt;thead>
+ &lt;tr>
+ &lt;th>コンポーネント&lt;/th>
+ &lt;th>主な入力&lt;/th>
+ &lt;th>出力&lt;/th>
+ &lt;/tr>
+ &lt;/thead>
+ &lt;tbody>
+ &lt;tr>
+ &lt;td>速度制御&lt;/td>
+ &lt;td>速度指令 $\omega_m^*$、実速度 $\omega_m$&lt;/td>
+ &lt;td>トルク指令 $T^*$&lt;/td>
+ &lt;/tr>
+ &lt;tr>
+ &lt;td>トルク制御&lt;/td>
+ &lt;td>トルク指令 $T^*$&lt;/td>
+ &lt;td>dq軸電流指令 $i_d^&lt;em>, i_q^&lt;/em>$&lt;/td>
+ &lt;/tr>
+ &lt;tr>
+ &lt;td>電流制御&lt;/td>
+ &lt;td>dq軸電流指令、三相実電流、電気角 $\theta_e$&lt;/td>
+ &lt;td>dq軸電圧指令 $v_d^&lt;em>, v_q^&lt;/em>$&lt;/td>
+ &lt;/tr>
+ &lt;tr>
+ &lt;td>スイッチング指令制御&lt;/td>
+ &lt;td>dq軸電圧指令、電気角 $\theta_e$、DCリンク電圧 $V_{\mathrm{dc}}$&lt;/td>
+ &lt;td>三相Duty比 $D_u, D_v, D_w$&lt;/td>
+ &lt;/tr>
+ &lt;/tbody>
+&lt;/table>
+&lt;p>表は主な信号の流れを示しています。実際には、トルク制御にも速度、DCリンク電圧、電流・電圧の制限値、モーターパラメータなどが必要です。また、電流制御で非干渉化や逆起電力の補償を行う場合には、電気角速度なども使用します。&lt;/p>
+&lt;h3 id="21-速度制御speed-control">2.1 速度制御（Speed Control）&lt;/h3>
+&lt;p>上位ECUから受信した速度指令値と実速度の偏差に基づき、目標速度を実現するために必要なトルク指令値を算出します。一般的にはPI制御を用います。&lt;/p>
+&lt;p>速度制御の責務は、速度偏差をトルク要求へ変換することです。PWMタイマの設定や三相電流の座標変換は、このコンポーネントには含めません。&lt;/p>
+&lt;h3 id="22-トルク制御torque-control">2.2 トルク制御（Torque Control）&lt;/h3>
+&lt;p>速度制御が出力したトルク指令値に基づき、要求トルクを発生させるために必要なd軸・q軸の電流指令値を算出します。&lt;/p>
+&lt;p>ここでの「トルク制御」は、実トルクをフィードバックする閉ループ制御ではなく、&lt;strong>トルク指令から電流指令を生成するコンポーネント&lt;/strong>として定義します。&lt;/p>
+&lt;p>モーターの特性や動作範囲に応じて、次のような処理を担当します。&lt;/p>
+&lt;ul>
+&lt;li>最大トルク／電流制御（MTPA：Maximum Torque Per Ampere）&lt;/li>
+&lt;li>最大トルク／磁束制御（MTPF：Maximum Torque Per Flux）&lt;/li>
+&lt;li>弱め界磁制御（Field Weakening）&lt;/li>
+&lt;li>電流・トルク制限&lt;/li>
+&lt;/ul>
+&lt;p>MTPAは電流に対するトルクを最大化する電流配分を求める考え方です。高速域では電圧制約を考慮した弱め界磁制御が必要になります。MTPFは磁束に対するトルクを扱う方式で、すべての構成に必須ではありません。高速域の方式には最大トルク／電圧制御（MTPV）もあり、採用する方式と適用範囲を設計時に定義します。各方式の定式化は&lt;a href="https://arxiv.org/abs/1611.01629">同期機の最適フィードフォワードトルク制御に関する論文&lt;/a>で整理されています。&lt;/p></description></item><item><title>振幅不変Park変換と電力不変Park変換の違い ― PMSMの電流・磁束・トルク定数・電力</title><link>https://macho000.github.io/blogs/20261024_park-transform-normalization/</link><pubDate>Sat, 24 Oct 2026 17:00:00 +0900</pubDate><guid>https://macho000.github.io/blogs/20261024_park-transform-normalization/</guid><description>&lt;p>振幅不変Park変換と電力不変Park変換における電流・電圧・永久磁石磁束鎖交数・トルク定数・電力の違いをまとめます。&lt;/p>
 &lt;p>前提は、平衡三相PMSM、零相成分なし、同一のd軸・q軸方向および電気角、SPMSM（$L_d=L_q$）です。d軸を永久磁石磁束の方向とし、正のq軸電流が正のトルクを生む規約を使います。&lt;/p>
 &lt;h2 id="1-振幅不変dq軸と電力不変dq軸の比較表">1. 振幅不変dq軸と電力不変dq軸の比較表&lt;/h2>
 &lt;p>上付きの $(A)$ は振幅不変、$(P)$ は電力不変を表します。以下では、&lt;/p>
