@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>パワーエレクトロニクス on Macho000</title><link>https://macho000.github.io/tags/%E3%83%91%E3%83%AF%E3%83%BC%E3%82%A8%E3%83%AC%E3%82%AF%E3%83%88%E3%83%AD%E3%83%8B%E3%82%AF%E3%82%B9/</link><description>Recent content in パワーエレクトロニクス on Macho000</description><generator>Hugo</generator><language>ja</language><lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0900</lastBuildDate><atom:link href="https://macho000.github.io/tags/%E3%83%91%E3%83%AF%E3%83%BC%E3%82%A8%E3%83%AC%E3%82%AF%E3%83%88%E3%83%AD%E3%83%8B%E3%82%AF%E3%82%B9/index.xml" rel="self" type="application/rss+xml"/><item><title>三相変調と二相変調を波形で比較する</title><link>https://macho000.github.io/blogs/three-phase-two-phase-pwm/</link><pubDate>Fri, 04 Dec 2026 00:00:00 +0900</pubDate><guid>https://macho000.github.io/blogs/three-phase-two-phase-pwm/</guid><description>&lt;p>三相インバータのPWMでは、三相の電圧指令に同じ電圧を足すことで、相どうしの電圧差を保ちながら、各相の指令を上下に移動できる。この共通の加算電圧 $\Delta V$ の選び方で、三相変調、下付き二相変調、上付き二相変調を比較する。&lt;/p>
+&lt;h2 id="三方式の加算電圧">三方式の加算電圧&lt;/h2>
+&lt;p>二レベル三相インバータを考え、直流母線の中点を電圧の基準とする。直流母線電圧を $V_{dc}$ とすると、上下の母線電位は $+V_{dc}/2$ と $-V_{dc}/2$ になる。&lt;/p>
+&lt;p>各時刻の三相電圧指令を $v_u,v_v,v_w$ とし、その瞬時最大値を $v_{\max}$、瞬時最小値を $v_{\min}$ とする。加算後のPWM用指令は $v_k^*=v_k+\Delta V$（$k=u,v,w$）である。&lt;/p>
+&lt;table>
+ &lt;thead>
+ &lt;tr>
+ &lt;th>方式&lt;/th>
+ &lt;th>加算する電圧 $\Delta V$&lt;/th>
+ &lt;th>加算後の指令&lt;/th>
+ &lt;/tr>
+ &lt;/thead>
+ &lt;tbody>
+ &lt;tr>
+ &lt;td>三相変調（SVPWMのmin–max方式）&lt;/td>
+ &lt;td>$-\frac{1}{2}(v_{\max}+v_{\min})$&lt;/td>
+ &lt;td>最大値と最小値がゼロを挟んで対称になる&lt;/td>
+ &lt;/tr>
+ &lt;tr>
+ &lt;td>下付き二相変調（DPWM MIN）&lt;/td>
+ &lt;td>$-\frac{1}{2}V_{dc}-v_{\min}$&lt;/td>
+ &lt;td>最小の相を下側母線 $-V_{dc}/2$ に固定する&lt;/td>
+ &lt;/tr>
+ &lt;tr>
+ &lt;td>上付き二相変調（DPWM MAX）&lt;/td>
+ &lt;td>$+\frac{1}{2}V_{dc}-v_{\max}$&lt;/td>
+ &lt;td>最大の相を上側母線 $+V_{dc}/2$ に固定する&lt;/td>
+ &lt;/tr>
+ &lt;/tbody>
+&lt;/table>
+&lt;p>出典：&lt;a href="https://www.mdpi.com/2075-1702/11/12/1054">Development of Various Types of Independent Phase Based Pulsewidth Modulation Techniques for Three-Phase Voltage Source Inverters&lt;/a>&lt;/p>
+&lt;p>三相変調では、指令の最大値と最小値の中点をゼロに移す。二相変調では、最小相または最大相を母線に固定する。固定相のデューティ比はそれぞれ0%または100%となり、その区間では残りの二相をPWMで変調する。平衡三相の正弦波指令では、固定される相が電気角120°ごとに入れ替わる。&lt;/p>
+&lt;p>どの方式でも、たとえばU相とV相の指令差を取ると、共通に足した電圧は打ち消し合う。&lt;/p>
+&lt;p>$$
+v_u^&lt;em>-v_v^&lt;/em>=(v_u+\Delta V)-(v_v+\Delta V)=v_u-v_v
+$$&lt;/p>
+&lt;h2 id="数値シミュレーションで波形を見る">数値シミュレーションで波形を見る&lt;/h2>
+&lt;p>振幅を $0.45V_{dc}$ とした平衡三相の正弦波指令を用いる。U相を $0.45V_{dc}\cos\theta$ とし、V相とW相はそれぞれ120°、240°遅らせる。基本波1周期を3600点に分け、各点で三方式の $\Delta V$ と加算後の指令を計算した。&lt;/p></description></item></channel></rss>
