@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 678" role="img" aria-labelledby="title">
+<title id="title">デッドタイム補償関数の比較</title>
+<rect width="620" height="678" rx="14" fill="#f4f7fa"/>
+<rect x="12" y="12" width="596" height="210" rx="10" fill="#fff" stroke="#d9e2ec"/>
+<text x="30" y="44" fill="#22344a" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" font-size="20" font-weight="700">(a) 矩形（符号関数）</text>
+<path d="M74 96H550 M74 184H550" fill="none" stroke="#cad5e1" stroke-width="1" stroke-dasharray="5 4"/>
+<path d="M74 140H558 m-7 -4 l7 4 -7 4 M310 207V74 m-4 7 l4 -7 4 7" fill="none" stroke="#62758a" stroke-width="1.3" />
+<text x="29" y="102" fill="#22344a" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="400">+Δv<tspan baseline-shift="sub" font-size="11">d</tspan></text>
+<text x="29" y="190" fill="#22344a" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="400">−Δv<tspan baseline-shift="sub" font-size="11">d</tspan></text>
+<text x="282" y="165" fill="#22344a" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" font-size="14" font-weight="400">0</text>
+<text x="321" y="80" fill="#22344a" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="400">補償電圧</text>
+<text x="475" y="163" fill="#22344a" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="400">相電流 i<tspan baseline-shift="sub" font-size="11">k</tspan></text>
+<path d="M78.00,184.00 L310.00,184.00 M310.00,96.00 L542.00,96.00" fill="none" stroke="#1266ac" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="310" cy="184" r="4" fill="white" stroke="#1266ac" stroke-width="2"/>
+<circle cx="310" cy="96" r="4" fill="white" stroke="#1266ac" stroke-width="2"/>
+<rect x="12" y="234" width="596" height="210" rx="10" fill="#fff" stroke="#d9e2ec"/>
+<text x="30" y="266" fill="#22344a" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" font-size="20" font-weight="700">(b) 飽和付き直線</text>
+<path d="M74 318H550 M74 406H550" fill="none" stroke="#cad5e1" stroke-width="1" stroke-dasharray="5 4"/>
+<path d="M74 362H558 m-7 -4 l7 4 -7 4 M310 429V296 m-4 7 l4 -7 4 7" fill="none" stroke="#62758a" stroke-width="1.3" />
+<text x="29" y="324" fill="#22344a" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="400">+Δv<tspan baseline-shift="sub" font-size="11">d</tspan></text>
+<text x="29" y="412" fill="#22344a" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="400">−Δv<tspan baseline-shift="sub" font-size="11">d</tspan></text>
+<text x="282" y="387" fill="#22344a" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" font-size="14" font-weight="400">0</text>
+<text x="321" y="302" fill="#22344a" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="400">補償電圧</text>
+<text x="475" y="385" fill="#22344a" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="400">相電流 i<tspan baseline-shift="sub" font-size="11">k</tspan></text>
+<path d="M78.00,406.00 L234.60,406.00 L385.40,318.00 L542.00,318.00" fill="none" stroke="#1266ac" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="12" y="456" width="596" height="210" rx="10" fill="#fff" stroke="#d9e2ec"/>
+<text x="30" y="488" fill="#22344a" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" font-size="20" font-weight="700">(c) S字</text>
+<path d="M74 540H550 M74 628H550" fill="none" stroke="#cad5e1" stroke-width="1" stroke-dasharray="5 4"/>
+<path d="M74 584H558 m-7 -4 l7 4 -7 4 M310 651V518 m-4 7 l4 -7 4 7" fill="none" stroke="#62758a" stroke-width="1.3" />
+<text x="29" y="546" fill="#22344a" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="400">+Δv<tspan baseline-shift="sub" font-size="11">d</tspan></text>
+<text x="29" y="634" fill="#22344a" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="400">−Δv<tspan baseline-shift="sub" font-size="11">d</tspan></text>
+<text x="282" y="609" fill="#22344a" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" font-size="14" font-weight="400">0</text>
+<text x="321" y="524" fill="#22344a" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="400">補償電圧</text>
+<text x="475" y="607" fill="#22344a" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" font-size="15" font-weight="400">相電流 i<tspan baseline-shift="sub" font-size="11">k</tspan></text>
+<path d="M78.00,627.97 L82.64,627.97 L87.28,627.96 L91.92,627.95 L96.56,627.94 L101.20,627.93 L105.84,627.92 L110.48,627.91 L115.12,627.89 L119.76,627.88 L124.40,627.85 L129.04,627.83 L133.68,627.80 L138.32,627.76 L142.96,627.72 L147.60,627.68 L152.24,627.62 L156.88,627.55 L161.52,627.48 L166.16,627.39 L170.80,627.28 L175.44,627.16 L180.08,627.01 L184.72,626.84 L189.36,626.65 L194.00,626.42 L198.64,626.15 L203.28,625.83 L207.92,625.47 L212.56,625.05 L217.20,624.55 L221.84,623.98 L226.48,623.32 L231.12,622.56 L235.76,621.69 L240.40,620.68 L245.04,619.53 L249.68,618.23 L254.32,616.75 L258.96,615.08 L263.60,613.22 L268.24,611.14 L272.88,608.86 L277.52,606.35 L282.16,603.63 L286.80,600.72 L291.44,597.62 L296.08,594.36 L300.72,590.98 L305.36,587.51 L310.00,584.00 L314.64,580.49 L319.28,577.02 L323.92,573.64 L328.56,570.38 L333.20,567.28 L337.84,564.37 L342.48,561.65 L347.12,559.14 L351.76,556.86 L356.40,554.78 L361.04,552.92 L365.68,551.25 L370.32,549.77 L374.96,548.47 L379.60,547.32 L384.24,546.31 L388.88,545.44 L393.52,544.68 L398.16,544.02 L402.80,543.45 L407.44,542.95 L412.08,542.53 L416.72,542.17 L421.36,541.85 L426.00,541.58 L430.64,541.35 L435.28,541.16 L439.92,540.99 L444.56,540.84 L449.20,540.72 L453.84,540.61 L458.48,540.52 L463.12,540.45 L467.76,540.38 L472.40,540.32 L477.04,540.28 L481.68,540.24 L486.32,540.20 L490.96,540.17 L495.60,540.15 L500.24,540.12 L504.88,540.11 L509.52,540.09 L514.16,540.08 L518.80,540.07 L523.44,540.06 L528.08,540.05 L532.72,540.04 L537.36,540.03 L542.00,540.03" fill="none" stroke="#1266ac" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
